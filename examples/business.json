@@ -1,0 +1,16 @@
+{
+  "type": "Florist",
+  "name": "Example Flowers",
+  "url": "https://example.com/",
+  "telephone": "+962 6 000 0000",
+  "address": {
+    "street": "12 Example Street",
+    "locality": "Amman",
+    "country": "JO"
+  },
+  "geo": { "lat": 31.9539, "lng": 35.9106 },
+  "hours": [
+    { "days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "21:00" }
+  ],
+  "sameAs": ["https://example.com/social"]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "ai-search-audit",
+  "version": "0.1.0",
+  "description": "Command line tool that counts AI crawler visits in your server logs, checks robots.txt and structured data, and writes LocalBusiness JSON-LD.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/ai-search-audit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/ai-search-audit.git"
+  },
+  "engines": {
+    "node": ">=22.1"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\" \"scripts/*.test.mjs\"",
+    "readme:check": "node scripts/readme-check.mjs README.md",
+    "update-ranges": "node scripts/update-ranges.mjs"
+  },
+  "bin": {
+    "ai-search-audit": "bin/ai-search-audit.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "examples",
+    "scripts/update-ranges.mjs"
+  ],
+  "keywords": [
+    "ai-crawlers",
+    "robots-txt",
+    "access-log",
+    "json-ld",
+    "local-business",
+    "gptbot",
+    "claudebot",
+    "seo",
+    "cli"
+  ]
+}

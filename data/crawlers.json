@@ -1,0 +1,284 @@
+{
+  "checked": "2026-12-11",
+  "crawlers": [
+    {
+      "token": "GPTBot",
+      "vendor": "OpenAI",
+      "purpose": "training",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot",
+      "ipList": "https://openai.com/gptbot.json",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "vendor": "OpenAI",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",
+      "ipList": "https://openai.com/searchbot.json",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "ChatGPT-User",
+      "vendor": "OpenAI",
+      "purpose": "user",
+      "robotsTxt": "may-ignore",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
+      "ipList": "https://openai.com/chatgpt-user.json",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "checked": "2026-12-11",
+      "note": "OpenAI states that robots.txt rules may not apply to user-initiated requests."
+    },
+    {
+      "token": "OAI-AdsBot",
+      "vendor": "OpenAI",
+      "purpose": "ads",
+      "robotsTxt": "not-stated",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-AdsBot/1.0; +https://openai.com/adsbot",
+      "ipList": "https://openai.com/adsbot.json",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "checked": "2026-12-11",
+      "note": "Checks landing pages submitted as ads."
+    },
+    {
+      "token": "ClaudeBot",
+      "vendor": "Anthropic",
+      "purpose": "training",
+      "robotsTxt": "follows",
+      "userAgent": null,
+      "ipList": "https://claude.com/crawling/bots.json",
+      "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "checked": "2026-12-11",
+      "note": "Anthropic does not publish full user agent strings."
+    },
+    {
+      "token": "Claude-SearchBot",
+      "vendor": "Anthropic",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": null,
+      "ipList": "https://claude.com/crawling/bots.json",
+      "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "Claude-User",
+      "vendor": "Anthropic",
+      "purpose": "user",
+      "robotsTxt": "follows",
+      "userAgent": null,
+      "ipList": "https://claude.com/crawling/bots.json",
+      "source": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "PerplexityBot",
+      "vendor": "Perplexity",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "ipList": "https://www.perplexity.ai/perplexitybot.json",
+      "source": "https://docs.perplexity.ai/guides/bots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "Perplexity-User",
+      "vendor": "Perplexity",
+      "purpose": "user",
+      "robotsTxt": "may-ignore",
+      "userAgent": "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)",
+      "ipList": "https://www.perplexity.ai/perplexity-user.json",
+      "source": "https://docs.perplexity.ai/guides/bots",
+      "checked": "2026-12-11",
+      "note": "Perplexity states that this fetcher generally ignores robots.txt."
+    },
+    {
+      "token": "Googlebot",
+      "vendor": "Google",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "checked": "2026-12-11",
+      "note": "The main Google Search crawler, listed because it is not a separate AI crawler."
+    },
+    {
+      "token": "GoogleOther",
+      "vendor": "Google",
+      "purpose": "other",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GoogleOther) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "Google-CloudVertexBot",
+      "vendor": "Google",
+      "purpose": "agent",
+      "robotsTxt": "follows",
+      "userAgent": null,
+      "ipList": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "checked": "2026-12-11",
+      "note": "Crawls for site owners who build agents on Google Cloud."
+    },
+    {
+      "token": "Google-Agent",
+      "vendor": "Google",
+      "purpose": "agent",
+      "robotsTxt": "may-ignore",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers",
+      "checked": "2026-12-11",
+      "note": "Google states that user-triggered fetchers generally ignore robots.txt."
+    },
+    {
+      "token": "Applebot",
+      "vendor": "Apple",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)",
+      "ipList": "https://search.developer.apple.com/applebot.json",
+      "source": "https://support.apple.com/en-us/119829",
+      "checked": "2026-12-11",
+      "robotsFallback": "Googlebot",
+      "note": "Follows the Googlebot rules when robots.txt names Googlebot and not Applebot."
+    },
+    {
+      "token": "CCBot",
+      "vendor": "Common Crawl",
+      "purpose": "dataset",
+      "robotsTxt": "follows",
+      "userAgent": "CCBot/2.0 (https://commoncrawl.org/faq/)",
+      "ipList": "https://index.commoncrawl.org/ccbot.json",
+      "source": "https://commoncrawl.org/ccbot",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "meta-externalagent",
+      "vendor": "Meta",
+      "purpose": "training",
+      "robotsTxt": "follows",
+      "userAgent": "meta-externalagent/1.1",
+      "ipList": null,
+      "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "meta-externalfetcher",
+      "vendor": "Meta",
+      "purpose": "user",
+      "robotsTxt": "may-ignore",
+      "userAgent": "meta-externalfetcher/1.1",
+      "ipList": null,
+      "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "checked": "2026-12-11",
+      "note": "Meta states that this fetcher may bypass robots.txt."
+    },
+    {
+      "token": "meta-webindexer",
+      "vendor": "Meta",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "meta-webindexer/1.1",
+      "ipList": null,
+      "source": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "Amazonbot",
+      "vendor": "Amazon",
+      "purpose": "training",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developer.amazon.com/amazonbot/ip-addresses/",
+      "source": "https://developer.amazon.com/amazonbot",
+      "checked": "2026-12-11",
+      "note": "Amazon states that the data may be used to train its AI models."
+    },
+    {
+      "token": "Amzn-SearchBot",
+      "vendor": "Amazon",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-SearchBot/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developer.amazon.com/amazonbot/searchbot-ip-addresses/",
+      "source": "https://developer.amazon.com/amazonbot",
+      "checked": "2026-12-11",
+      "note": "Amazon states that it follows the rules of other search bots when robots.txt does not name it; this tool does not model that."
+    },
+    {
+      "token": "Amzn-User",
+      "vendor": "Amazon",
+      "purpose": "user",
+      "robotsTxt": "may-ignore",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amzn-User/0.1) Chrome/W.X.Y.Z Safari/537.36",
+      "ipList": "https://developer.amazon.com/amazonbot/live-ip-addresses/",
+      "source": "https://developer.amazon.com/amazonbot",
+      "checked": "2026-12-11",
+      "note": "Amazon states that user-initiated requests may not follow every robots.txt directive."
+    },
+    {
+      "token": "MistralAI-User",
+      "vendor": "Mistral AI",
+      "purpose": "user",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-User/1.0; +https://docs.mistral.ai/robots)",
+      "ipList": "https://mistral.ai/mistralai-user-ips.json",
+      "source": "https://docs.mistral.ai/robots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "MistralAI-Index",
+      "vendor": "Mistral AI",
+      "purpose": "search",
+      "robotsTxt": "not-stated",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)",
+      "ipList": "https://mistral.ai/mistralai-index-ips.json",
+      "source": "https://docs.mistral.ai/robots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "MistralAI-Training",
+      "vendor": "Mistral AI",
+      "purpose": "training",
+      "robotsTxt": "follows",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Training/1.0; +https://docs.mistral.ai/robots)",
+      "ipList": null,
+      "source": "https://docs.mistral.ai/robots",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "DuckAssistBot",
+      "vendor": "DuckDuckGo",
+      "purpose": "search",
+      "robotsTxt": "follows",
+      "userAgent": "DuckAssistBot/1.2; (+http://duckduckgo.com/duckassistbot.html)",
+      "ipList": "https://duckduckgo.com/duckassistbot.json",
+      "source": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "checked": "2026-12-11"
+    }
+  ],
+  "robotsOnlyTokens": [
+    {
+      "token": "Google-Extended",
+      "vendor": "Google",
+      "controls": "use of crawled content for Gemini training and grounding; it does not crawl",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "checked": "2026-12-11"
+    },
+    {
+      "token": "Applebot-Extended",
+      "vendor": "Apple",
+      "controls": "use of crawled content to train Apple foundation models; it does not crawl",
+      "source": "https://support.apple.com/en-us/119829",
+      "checked": "2026-12-11"
+    }
+  ]
+}

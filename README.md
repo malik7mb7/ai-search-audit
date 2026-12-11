@@ -15,6 +15,7 @@ It is for site owners and developers who want to see which AI crawlers request t
 - Node.js 22.1 or newer.
 - No dependencies.
 - `logs` and `schema` make no network requests. Your logs are read on your own machine. `site` contacts only the site you name.
+- The tests pass in CI on Ubuntu and Windows with Node.js 22 and 24. macOS is not tested.
 
 ## Quick start
 
@@ -371,6 +372,7 @@ The user agents and robots.txt behaviour come from the vendors' own pages. Each 
 - **A user agent match alone proves nothing.** Anyone can send it.
 - **Only listed tokens are counted.** Variants such as `Googlebot-Image` are not counted. Bytespider is not included because no vendor documentation page for it could be read. Bingbot is not included either.
 - **Only the common and combined log formats** are read. Lines longer than 64 KiB are counted as not parsed.
+- **Long path and address lists are cut.** For each crawler, the first 10,000 different paths and the first 10,000 different outside addresses are kept. Visits to paths or from addresses after that are still counted in the totals, and the report says how many are missing from the lists (`pathsNotCounted` and `addressesNotCounted` in `--json`).
 - **`site` checks one page.** It does not crawl your site and does not run JavaScript, so content that scripts add is not seen.
 - **Sitemaps.** The child sitemaps of a sitemap index are not fetched, and a sitemap on another origin is not fetched (`/sitemap.xml` is checked instead).
 - **Robots rules.** Amazon says Amzn-SearchBot follows the rules of other search bots when robots.txt does not name it. This tool does not model that.

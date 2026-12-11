@@ -3,12 +3,13 @@
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { loadCrawlers, loadRanges } from "./data.mjs";
-import { createCounter, openLog, readLines } from "./logs.mjs";
+import { createCounter, MAX_KEYS, openLog, readLines } from "./logs.mjs";
 import { buildLocalBusiness, formatJsonLd } from "./schema.mjs";
 import { auditSite } from "./site.mjs";
 import { clean, table } from "./text.mjs";
+import { VERSION } from "./version.mjs";
 
-export const VERSION = "0.1.0";
+export { VERSION };
 
 export const HELP = `ai-search-audit ${VERSION}
 
@@ -81,6 +82,14 @@ export function formatLogs(report) {
     for (const p of c.topPaths) out.push(`  ${String(p.visits).padStart(6)}  ${clean(p.path, 120)}`);
     if (c.outOfRangeAddresses.length) {
       out.push(`  Outside the published ranges: ${c.outOfRangeAddresses.map((a) => `${clean(a.ip)} (${a.visits})`).join(", ")}`);
+    }
+  }
+  const full = report.crawlers.filter((c) => c.pathsNotCounted || c.addressesNotCounted);
+  if (full.length) {
+    out.push("", `Only the first ${MAX_KEYS} different paths and outside addresses are kept for each crawler:`);
+    for (const c of full) {
+      if (c.pathsNotCounted) out.push(`  ${c.token}: ${c.pathsNotCounted} visit(s) to further paths are not in the path list.`);
+      if (c.addressesNotCounted) out.push(`  ${c.token}: ${c.addressesNotCounted} visit(s) from further outside addresses are not in the address list.`);
     }
   }
   out.push(

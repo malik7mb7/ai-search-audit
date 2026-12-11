@@ -67,7 +67,7 @@ test("Applebot falls back to Googlebot rules", () => {
 });
 
 test("collects sitemap lines and tolerates a byte order mark", () => {
-  const robots = parseRobots("﻿User-agent: *\rDisallow: /x\rSitemap: https://example.com/s.xml\r");
+  const robots = parseRobots("\uFEFFUser-agent: *\rDisallow: /x\rSitemap: https://example.com/s.xml\r");
   assert.deepEqual(robots.sitemaps, ["https://example.com/s.xml"]);
   assert.equal(checkAccess(robots, "GPTBot", "/x").allowed, false);
 });

@@ -1,6 +1,8 @@
 // GET one URL with a time limit, a size limit and no redirects to other hosts.
 
-export const USER_AGENT = "ai-search-audit/0.1.0 (+https://github.com/malik7mb7/ai-search-audit)";
+import { VERSION } from "./version.mjs";
+
+export const USER_AGENT = `ai-search-audit/${VERSION} (+https://github.com/malik7mb7/ai-search-audit)`;
 
 /** Redirects may stay on the same origin or move the same host from http to https. */
 export function sameSite(from, to) {

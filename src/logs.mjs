@@ -8,7 +8,8 @@ import { createGunzip } from "node:zlib";
 import { buildMatcher } from "./ranges.mjs";
 
 export const MAX_LINE = 64 * 1024;
-const MAX_KEYS = 10_000;
+/** Different paths and outside addresses kept per crawler. Later new ones are only counted. */
+export const MAX_KEYS = 10_000;
 
 // prefix [time] "request" status size "referer" "user agent"
 // The prefix ends at the first real timestamp, so a user name may contain brackets.
@@ -60,9 +61,12 @@ export function createIdentifier(crawlers) {
   };
 }
 
+/** Returns false when the key is new and the map is full, so the visit is not listed. */
 const bump = (map, key) => {
   if (map.has(key)) map.set(key, map.get(key) + 1);
   else if (map.size < MAX_KEYS) map.set(key, 1);
+  else return false;
+  return true;
 };
 const top = (map, n) => [...map].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n);
 
@@ -95,20 +99,21 @@ export function createCounter(crawlers, ranges) {
       s = {
         crawler, visits: 0, inRange: 0, outOfRange: 0, noList: 0, noAddress: 0,
         first: null, last: null, status: {}, paths: new Map(), outside: new Map(),
+        pathsNotCounted: 0, addressesNotCounted: 0,
       };
       stats.set(crawler.token, s);
     }
     s.visits++;
     const verdict = check(crawler, hit.ip);
     s[verdict]++;
-    if (verdict === "outOfRange") bump(s.outside, hit.ip);
+    if (verdict === "outOfRange" && !bump(s.outside, hit.ip)) s.addressesNotCounted++;
     if (hit.time !== null) {
       if (s.first === null || hit.time < s.first) s.first = hit.time;
       if (s.last === null || hit.time > s.last) s.last = hit.time;
     }
     const group = `${Math.floor(hit.status / 100)}xx`;
     s.status[group] = (s.status[group] ?? 0) + 1;
-    bump(s.paths, hit.path);
+    if (!bump(s.paths, hit.path)) s.pathsNotCounted++;
   }
 
   /** A line longer than MAX_LINE is counted and dropped. */
@@ -138,6 +143,8 @@ export function createCounter(crawlers, ranges) {
           status: s.status,
           topPaths: top(s.paths, topPaths).map(([path, visits]) => ({ path, visits })),
           outOfRangeAddresses: top(s.outside, 5).map(([ip, visits]) => ({ ip, visits })),
+          pathsNotCounted: s.pathsNotCounted,
+          addressesNotCounted: s.addressesNotCounted,
         })),
     };
   }

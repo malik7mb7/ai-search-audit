@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { loadCrawlers, loadRanges } from "../src/data.mjs";
-import { createCounter, createIdentifier, MAX_LINE, openLog, parseLine, parseTime, readLines } from "../src/logs.mjs";
+import { createCounter, createIdentifier, MAX_KEYS, MAX_LINE, openLog, parseLine, parseTime, readLines } from "../src/logs.mjs";
 
 const SAMPLE = fileURLToPath(new URL("../examples/access.log", import.meta.url));
 const { crawlers } = loadCrawlers();
@@ -145,4 +145,14 @@ test("a byte order mark and a user name with brackets do not break parsing", () 
   assert.equal(parseLine(`\uFEFF${line("192.0.2.1", "x")}`).ip, "192.0.2.1");
   const hit = parseLine('192.0.2.7 - a[1] [x] [01/Dec/2026:10:00:00 +0000] "GET / HTTP/1.1" 401 1 "-" "GPTBot"');
   assert.deepEqual([hit.ip, hit.status, hit.userAgent], ["192.0.2.7", 401, "GPTBot"]);
+});
+
+test("counts visits that do not fit in the path and address lists", () => {
+  const lines = [];
+  for (let i = 0; i <= MAX_KEYS; i++) lines.push(line(`198.51.100.${i % 250}`, "GPTBot", { path: `/p${i}` }));
+  lines.push(line("192.0.2.1", "GPTBot", { path: "/p0" }));
+  const bot = count(lines).crawlers[0];
+  assert.equal(bot.pathsNotCounted, 1);
+  assert.equal(bot.addressesNotCounted, 0);
+  assert.equal(count([line("192.0.2.1", "GPTBot")]).crawlers[0].pathsNotCounted, 0);
 });

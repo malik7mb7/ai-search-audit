@@ -54,6 +54,13 @@ test("names a crawler only on a whole token", () => {
   assert.equal(identify("Mozilla/5.0 Chrome/131"), null);
 });
 
+test("knows every Meta crawler on Meta's page, including meta-externalads", () => {
+  const identify = createIdentifier(crawlers);
+  for (const token of ["meta-externalagent", "meta-externalfetcher", "meta-webindexer", "meta-externalads"]) {
+    assert.equal(identify(`${token}/1.1 (+/documentation/sharing/webmasters/web-crawlers)`)?.token, token);
+  }
+});
+
 test("verifies addresses only against a published list", () => {
   const report = count([
     line("192.0.2.5", "GPTBot"),

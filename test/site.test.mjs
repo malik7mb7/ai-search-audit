@@ -56,6 +56,25 @@ test("a value such as max-image-preview:none is not noindex", async (t) => {
   assert.match(scoped.notes.join("\n"), /nosnippet/);
 });
 
+test("an X-Robots-Tag rule for one crawler does not apply to every crawler", async (t) => {
+  const { origin } = await serve(t, {
+    "/other": [200, { ...HTML, "x-robots-tag": "otherbot: noindex, nosnippet" }, GOOD],
+    "/gpt": [200, { ...HTML, "x-robots-tag": "GPTBot: noindex, nofollow" }, GOOD],
+    "/mixed": [200, { ...HTML, "x-robots-tag": "nosnippet, otherbot: noindex" }, GOOD],
+    "/date": [200, { ...HTML, "x-robots-tag": "googlebot: unavailable_after: 25 Jun 2010 15:00:00 PST" }, GOOD],
+  });
+  const other = await auditSite(`${origin}/other`, data);
+  assert.doesNotMatch(other.problems.join("\n"), /noindex/);
+  assert.doesNotMatch(other.notes.join("\n"), /nosnippet/);
+  const gpt = await auditSite(`${origin}/gpt`, data);
+  assert.match(gpt.problems.join("\n"), /asks gptbot not to index it \("noindex" in the X-Robots-Tag header\)/);
+  assert.doesNotMatch(gpt.problems.join("\n"), /The page asks not to be indexed/);
+  const mixed = await auditSite(`${origin}/mixed`, data);
+  assert.doesNotMatch(mixed.problems.join("\n"), /noindex/);
+  assert.match(mixed.notes.join("\n"), /The page forbids snippets/);
+  assert.doesNotMatch((await auditSite(`${origin}/date`, data)).problems.join("\n"), /noindex/);
+});
+
 test("a failing robots.txt means everything is assumed blocked", async (t) => {
   const { origin } = await serve(t, { "/": [200, HTML, GOOD], "/robots.txt": [503, TEXT, ""] });
   const report = await auditSite(origin, data);

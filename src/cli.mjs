@@ -49,6 +49,16 @@ function wholeNumber(value, name, min, max, fallback) {
   return n;
 }
 
+/**
+ * JSON for the terminal. JSON.stringify escapes only U+0000-U+001F, so C1 controls
+ * (U+009B starts an escape sequence in some terminals) and bidirectional overrides from
+ * logs and web pages are escaped too. They can occur only inside strings, so the JSON stays valid.
+ */
+export function toJson(value) {
+  return JSON.stringify(value, null, 2)
+    .replace(/[\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
+
 export function formatLogs(report) {
   const t = report.totals;
   const out = [`Lines: ${t.lines}  parsed: ${t.parsed}  not parsed: ${t.unparsed}  AI crawler visits: ${t.aiVisits}`];
@@ -132,13 +142,13 @@ async function runLogs(files, values, { stdin, out }) {
     }
   }
   const report = counter.report({ topPaths });
-  out(values.json ? JSON.stringify(report, null, 2) : formatLogs(report));
+  out(values.json ? toJson(report) : formatLogs(report));
 }
 
 async function runSite([url], values, { out }) {
   const timeoutMs = wholeNumber(values.timeout, "timeout", 1, 120_000, 10_000);
   const report = await auditSite(url, loadCrawlers(), { timeoutMs });
-  out(values.json ? JSON.stringify(report, null, 2) : formatSite(report));
+  out(values.json ? toJson(report) : formatSite(report));
 }
 
 async function runSchema([file], values, { stdin, out }) {

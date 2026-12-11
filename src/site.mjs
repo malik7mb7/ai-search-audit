@@ -43,6 +43,34 @@ export function robotsDirectives(values) {
     .map((part) => part.replace(/^[a-z0-9_-]+\s*:\s*/, "")));
 }
 
+/**
+ * Split an X-Robots-Tag value into directives for every crawler and directives for one.
+ * "otherbot: noindex, nofollow" applies both directives to otherbot only; a name prefix
+ * covers the directives after it until the next prefix. Several headers arrive joined
+ * with commas, so a later header without a prefix is read as part of the prefixed list.
+ */
+export function xRobotsTag(value) {
+  const all = new Set();
+  const byBot = new Map();
+  let bot = null;
+  for (const raw of (value ?? "").toLowerCase().split(",")) {
+    let part = raw.trim();
+    if (!part || VALUED.test(part)) continue;
+    const prefix = /^([a-z0-9_-]+)\s*:\s*(.*)$/.exec(part);
+    if (prefix) {
+      bot = prefix[1];
+      part = prefix[2];
+      if (!part || VALUED.test(part)) continue;
+    }
+    if (bot === null) all.add(part);
+    else {
+      if (!byBot.has(bot)) byBot.set(bot, new Set());
+      byBot.get(bot).add(part);
+    }
+  }
+  return { all, byBot };
+}
+
 function analyzePage(response, botNames, problems, notes) {
   const type = response.headers.get("content-type") ?? "";
   if (response.status !== 200) {
@@ -55,7 +83,8 @@ function analyzePage(response, botNames, problems, notes) {
   }
   const page = scanHtml(decodePage(response.body, type), botNames);
   const structured = readJsonLd(page.jsonLd);
-  const directives = robotsDirectives([...page.robots, response.headers.get("x-robots-tag") ?? ""]);
+  const header = xRobotsTag(response.headers.get("x-robots-tag"));
+  const directives = new Set([...robotsDirectives(page.robots), ...header.all]);
 
   if (response.truncated) notes.push(`Only the first ${LIMITS.page} bytes of the page were read.`);
   if (!page.title) problems.push("The page has no <title>.");
@@ -71,6 +100,12 @@ function analyzePage(response, botNames, problems, notes) {
     const own = robotsDirectives([content]);
     if (own.has("noindex") || own.has("none")) problems.push(`The page asks ${bot} not to index it ("noindex" in <meta name="${bot}">).`);
     if (own.has("nosnippet")) notes.push(`The page forbids ${bot} to show snippets ("nosnippet" in <meta name="${bot}">).`);
+  }
+  const known = new Set(botNames.map((name) => name.toLowerCase()));
+  for (const [bot, own] of header.byBot) {
+    if (!known.has(bot)) continue;
+    if (own.has("noindex") || own.has("none")) problems.push(`The page asks ${bot} not to index it ("noindex" in the X-Robots-Tag header).`);
+    if (own.has("nosnippet")) notes.push(`The page forbids ${bot} to show snippets ("nosnippet" in the X-Robots-Tag header).`);
   }
   for (const error of structured.errors) problems.push(`Invalid JSON-LD, ${error}`);
   if (page.jsonLd.length === 0 && page.microdata.length === 0) problems.push("No JSON-LD or microdata structured data found.");

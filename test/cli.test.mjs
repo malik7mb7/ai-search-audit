@@ -57,9 +57,9 @@ test("logs: text, JSON and stdin", async () => {
 });
 
 test("terminal escape codes from a log are not printed", async () => {
-  const hostile = '192.0.2.1 - - [01/Dec/2026:00:00:00 +0000] "GET /\u001b[2J‮ HTTP/1.1" 200 1 "-" "GPTBot"\n';
+  const hostile = '192.0.2.1 - - [01/Dec/2026:00:00:00 +0000] "GET /\u001b[2J\u202e HTTP/1.1" 200 1 "-" "GPTBot"\n';
   const result = await cli(["logs", "-"], hostile);
-  assert.ok(!result.out.includes("\u001b") && !result.out.includes("‮"));
+  assert.ok(!result.out.includes("\u001b") && !result.out.includes("\u202e"));
   assert.match(result.out, /\/\?\[2J\?/);
   assert.equal(clean("a\u009bb\nc"), "a?b?c");
 });
@@ -85,6 +85,19 @@ test("site: text and JSON from a local server", async (t) => {
   assert.match(text.out, /ChatGPT-User +user +blocked \(may ignore robots\.txt\)/);
   assert.ok(!text.out.includes("\u001b"));
   assert.equal(JSON.parse((await cli(["site", origin, "--json"])).out).robotsTxt.state, "found");
+});
+
+test("--json escapes C1 controls and bidirectional overrides from remote text", async (t) => {
+  const { origin } = await serve(t, {
+    "/": [200, { "content-type": "text/html" }, "<title>A\u009b31m\u202eB\u2066C</title>"],
+  });
+  const site = await cli(["site", origin, "--json"]);
+  assert.ok(!/[\u009b\u202e\u2066]/.test(site.out), "no raw control or override character");
+  assert.equal(JSON.parse(site.out).page.title, "A\u009b31m\u202eB\u2066C", "the JSON still holds the exact text");
+  const hostile = '192.0.2.1 - - [01/Dec/2026:00:00:00 +0000] "GET /\u009b2J\u202e HTTP/1.1" 200 1 "-" "GPTBot"\n';
+  const logs = await cli(["logs", "-", "--json"], hostile);
+  assert.ok(!/[\u009b\u202e]/.test(logs.out));
+  assert.equal(JSON.parse(logs.out).crawlers[0].topPaths[0].path, "/\u009b2J\u202e");
 });
 
 test("git does not ignore the sample log", () => {

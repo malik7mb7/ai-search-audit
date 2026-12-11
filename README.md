@@ -227,7 +227,7 @@ What `site` does:
 
 - It fetches your page, then `/robots.txt`, then one sitemap: the first one on the same origin that robots.txt names, or else `/sitemap.xml`. This includes the case where robots.txt names only sitemaps on another origin.
 - If robots.txt answers with a server error or 429, or cannot be fetched, every crawler is shown as blocked. If it redirects more than five times, it is treated as unavailable and nothing is blocked. If it is larger than the limit, the last, cut line is ignored.
-- It reads the `<meta name="robots">` tag, the `X-Robots-Tag` header, and tags addressed to one crawler, such as `<meta name="googlebot">`.
+- It reads the `<meta name="robots">` tag, the `X-Robots-Tag` header, and rules addressed to one crawler, such as `<meta name="googlebot">` or `X-Robots-Tag: googlebot: noindex`. Rules addressed to a crawler that the tool does not know are ignored, and they are not reported as applying to every crawler.
 - It follows redirects on the same origin, and from `http` to `https` on the same host. It does not fetch another origin.
 - It reads at most 5 MB of the page, 512 KB of robots.txt and 10 MB of the sitemap.
 - Its requests identify themselves as `ai-search-audit/0.1.0 (+https://github.com/malik7mb7/ai-search-audit)`.
@@ -355,7 +355,7 @@ Error: Unknown field "opening". Allowed: type, name, description, url, telephone
 | Amazon | Amazonbot, Amzn-SearchBot, Amzn-User | yes |
 | Mistral AI | MistralAI-User, MistralAI-Index | yes |
 | Mistral AI | MistralAI-Training | no |
-| Meta | meta-externalagent, meta-externalfetcher, meta-webindexer | no |
+| Meta | meta-externalagent, meta-externalfetcher, meta-webindexer, meta-externalads | no |
 | DuckDuckGo | DuckAssistBot | yes |
 
 `site` also reports two robots.txt control tokens, Google-Extended and Applebot-Extended. They do not crawl, so they never appear in logs. Googlebot is the main Google Search crawler. It is listed although it is not a separate AI crawler.
